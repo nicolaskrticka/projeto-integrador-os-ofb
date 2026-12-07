@@ -1,6 +1,8 @@
 import csv, io, time
 from functools import wraps
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
+from entregas import FAIXAS, consultar_entregas
 from decimal import Decimal
 from flask import Flask, render_template, redirect, url_for, flash, request, abort, Response
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
@@ -86,6 +88,17 @@ def contract_edit(id):
  if f.validate_on_submit():
   f.populate_obj(x); audit('UPDATE','Contract',x.id,x.number); db.session.commit(); flash('Contrato atualizado.','success'); return redirect(url_for('contracts'))
  return render_template('form.html',form=f,title='Editar contrato')
+@app.get('/entregas')
+@login_required
+def entregas():
+    faixa = request.args.get('faixa', 'todas')
+    if faixa != 'todas' and faixa not in FAIXAS:
+        abort(400, 'Faixa de prazo inválida.')
+    hoje = datetime.now(ZoneInfo('America/Sao_Paulo')).date()
+    linhas = consultar_entregas(db.session, hoje, faixa)
+    return render_template('entregas.html', linhas=linhas, faixa=faixa,
+                           faixas=FAIXAS, hoje=hoje, title='Fila de entregas')
+
 @app.route('/orders')
 @login_required
 def orders():

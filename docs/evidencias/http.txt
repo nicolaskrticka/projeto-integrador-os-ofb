@@ -1,0 +1,1 @@
+Servidor Flask local, HTTP e CSRF ativos. Usuário contratada. Login, consulta de três ordens, seleção da OS vencida, entrega com evidência e consulta das duas remanescentes confirmados.
