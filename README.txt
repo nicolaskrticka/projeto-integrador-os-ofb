@@ -25,16 +25,8 @@ No Linux, crie o ambiente com python3 -m venv .venv e substitua .\.venv\Scripts\
 As configurações ficam em config.py. Para publicação com HTTPS, definir SECRET_KEY fora do código e COOKIE_SECURE=1. As credenciais fornecidas destinam-se ao laboratório.
 Saúde local: abra /login e confira a resposta; faça login e carregue /entregas para verificar a leitura do banco. O servidor mostra as requisições no terminal. A auditoria registra ações da aplicação.
 
-GIT E PUBLICAÇÃO
+RECUPERAR O HISTÓRICO GIT
 Na pasta do ZIP que contém historico.bundle:
   git clone -b main historico.bundle OS_OFB_git
   cd OS_OFB_git
   git log --oneline --graph --all
-Para um repositório NOVO e VAZIO no GitHub, no clone:
-  git remote rename origin pacote
-  git remote add origin URL_HTTPS_DO_SEU_REPOSITORIO
-  git push origin refs/tags/base-aula:refs/heads/main
-  git switch -c entrega/fila-de-entregas
-  git push -u origin entrega/fila-de-entregas
-  git push origin --tags
-Abra o PR da branch entrega/fila-de-entregas para main. Registre os dois defeitos como issues e vincule-os ao PR. Confira os testes em Actions, integre o PR e publique uma release que aponte para a revisão entregue. Guarde os links reais no PRA_TU e na Ficha 10.

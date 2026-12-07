@@ -37,5 +37,3 @@ BUG-02 • Testes usavam o banco de trabalho
 Sintoma: ao importar a aplicação, os testes podiam inicializar o banco local.
 Correção: conftest.py configura um banco em memória antes de carregar a aplicação.
 Conferência: executar pytest numa cópia nova e verificar que os_ofb.db não foi criado.
-
-Estes registros acompanham o código. Os números das issues remotas dependem da publicação no GitHub.

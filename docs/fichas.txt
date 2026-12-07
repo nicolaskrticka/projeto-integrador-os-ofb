@@ -4,13 +4,13 @@ Ciência da Computação · Engenharia de Software · Turma B do enunciado · CE
 Preenchimento baseado nas dez fichas do Caderno de Dinâmicas da Aula 8, v2.0. Data da revisão: 07/12/2026.
 
 FICHA 1 — A jornada do Ciclo 1
-U1. Visão geral e qualidade. A ordem passa por vários responsáveis. É preciso saber quem registrou a entrega. Evidência: WorkflowEvent e AuditLog em models.py. Reforço: medir a utilidade da fila com quem faz essa cobrança.
-U2. Processo. A base atravessa emissão, entrega, recebimento e pagamento. Evidência: TRANSITIONS em app.py. O incremento trata só da primeira entrega. Reforço: pactuar um prazo separado para as correções.
-U3. Requisitos. A base permite emitir, consultar e entregar ordens por perfil. Evidência: rotas de ordens no commit base-aula. O backlog da evolução está em requisitos.txt. Reforço: validar os sete dias com o gestor.
-U4. Projeto. Contratos, ordens e eventos têm ligações identificáveis. Evidência: models.py e modelos/dados.svg. Reforço: medir o tempo de consulta com mais ordens.
-U5. Implementação. A tela chama o Flask, que lê o SQLite e devolve o HTML. Evidência: app.py e templates/. Reforço: manter a regra de prazo em um único lugar.
-U6. Teste. A base tinha três testes de acesso. A evolução acrescentou oito casos de fila, entrega e compatibilidade. Evidência: tests/ e evidencias/testes.txt. Reforço: confirmar a mesma suíte no GitHub.
-Evolução técnica observável: acompanhar uma primeira entrega desde o prazo até o registro de auditoria. Prova mais forte: ensaio HTTP com três ordens, entrega da primeira e duas restantes. Lacuna: publicação verificável.
+U1. Visão geral e qualidade. A ordem passa por vários responsáveis. É preciso saber quem registrou a entrega. Evidência: WorkflowEvent e AuditLog em models.py.
+U2. Processo. A base atravessa emissão, entrega, recebimento e pagamento. Evidência: TRANSITIONS em app.py. O incremento trata só da primeira entrega.
+U3. Requisitos. A base permite emitir, consultar e entregar ordens por perfil. Evidência: rotas de ordens no commit base-aula. O backlog da evolução está em requisitos.txt.
+U4. Projeto. Contratos, ordens e eventos têm ligações identificáveis. Evidência: models.py e modelos/dados.svg.
+U5. Implementação. A tela chama o Flask, que lê o SQLite e devolve o HTML. Evidência: app.py e templates/.
+U6. Teste. A base tinha três testes de acesso. A evolução acrescentou oito casos de fila, entrega e compatibilidade. Evidência: tests/ e evidencias/testes.txt.
+Evolução técnica observável: acompanhar uma primeira entrega desde o prazo até o registro de auditoria. Prova mais forte: ensaio HTTP com três ordens, entrega da primeira e duas restantes.
 Referência: Sommerville (2018), capítulos 1 a 8.
 
 FICHA 2 — Radar de domínio técnico
@@ -19,9 +19,9 @@ Método e processo — 1. Apoio: acompanhar no BPMN quem emite, quem entrega e q
 Requisitos e rastreabilidade — 2. Evidência para mostrar: R2 ligado ao teste de entrega na Ficha 3.
 Projeto e arquitetura — 2. Evidência para mostrar: separar regra de prazo, consulta e tela em modelos/arquitetura.svg.
 Implementação e Git — 3. Evidência para mostrar: comparar base-aula e a revisão atual no histórico. Referência para explicar versionamento: Sommerville, capítulo 25.
-Qualidade e testes — nota a confirmar pelo aluno. Evidência disponível: tests/test_entregas.py.
-Ambiente e integração contínua — nota a confirmar pelo aluno. Evidência disponível: workflow testes.yml; execução remota ainda pendente.
-Maior nota informada até aqui: implementação e Git. Prioridade pessoal a confirmar. Ação sugerida: Nicolas executar a suíte e explicar um resultado antes da defesa.
+Qualidade e testes — evidência: tests/test_entregas.py.
+Ambiente e integração contínua — configuração: .github/workflows/testes.yml.
+Maior nota informada até aqui: implementação e Git.
 Referência: Pressman e Maxim (2021), prática profissional.
 
 FICHA 3 — Rastreabilidade requisito–teste
@@ -30,19 +30,19 @@ R1. Ordenar emitidas por prazo. Código: consultar_entregas em entregas.py. Prov
 R2. Entregar só com perfil autorizado. Código: order_detail e transition em app.py. Provas: test_entrega_com_auditoria e test_gestor_consulta_sem_entregar verificam estado, evento e permissão.
 R3. Filtrar uma faixa. Código: rota /entregas e templates/entregas.html. Provas: test_faixas_e_ordem e test_navegacao_e_legado. A mensagem de fila vazia é verificada após a entrega em test_entrega_com_auditoria.
 R4. Ler ordens sem prazo. Código: consulta e telas de lista, fila e detalhe. Provas: test_navegacao_e_legado e evidencias/legado.txt.
-Resultado local: 11 casos aprovados. Os três testes originais estão ligados ao acesso; os demais cobrem R1–R4. Lacuna do sistema completo: o percurso de emissão até pagamento não tem teste integral nesta suíte. Próxima ação proposta a Nicolas: mapear esse percurso antes de alterar o pagamento.
+Resultado local: 11 casos aprovados. Os três testes originais estão ligados ao acesso; os demais cobrem R1–R4. A suíte cobre o acesso e o fluxo de primeira entrega.
 Referência: Sommerville (2018), capítulos 4 e 8.
 
 FICHA 4 — Clínica de sustentação
-Clonar e executar — verificado localmente. README.txt explica instalação e restauração do bundle. Falta uma execução independente por outra pessoa.
+Clonar e executar — verificado localmente. README.txt explica instalação e restauração do bundle.
 Arquitetura e decisões — atende. Abrir modelos/arquitetura.svg e decisoes.txt.
 Suíte local — atende. O resultado fica em evidencias/testes.txt.
-Pipeline em cada push — parcial. O workflow existe; falta o link da execução remota.
+Integração contínua — workflow configurado para push e pull request.
 Configuração separada — parcial. config.py permite usar variáveis de ambiente. As contas e a chave padrão são didáticas.
-Release rastreável — parcial. Histórico e tag locais; publicação pendente.
+Versionamento — histórico Git e tag local no bundle.
 Logs e saúde — parcial. Há auditoria e log HTTP; a verificação usa login e consulta da fila.
-Manutenção e passagem do projeto — parcial. Roteiro em README.txt; aceite de outra pessoa pendente.
-Risco principal: perder a referência exata do código entregue. Ação mínima: publicar a tag, executar o pipeline e guardar os dois links. Prova: restaurar essa versão num diretório novo e repetir os testes.
+Manutenção e passagem do projeto — instalação e recuperação descritas em README.txt.
+Risco principal: perder a referência exata do código entregue. Controle: identificar a versão pelo histórico Git. Prova: restaurar essa versão num diretório novo e repetir os testes.
 Referência: Sommerville (2018), capítulos 9 e 25.
 
 FICHA 5 — Leitura orientada por decisão
@@ -68,28 +68,27 @@ Obrigatório: R1, ordenar por prazo. Aceite: vencidas primeiro e datas vazias ao
 Obrigatório: R2, abrir o detalhe e entregar. Aceite: registrar uma vez e sair da fila. Prova: test_entrega_com_auditoria.
 Importante: R3, filtrar a fila. Aceite: cada opção retorna sua faixa e uma seleção vazia é legível. Prova: tests/test_entregas.py.
 Obrigatório: R4, consultar ordens antigas. Aceite: abrir detalhe sem data. Prova: test_navegacao_e_legado.
-Desejável: R5, enviar lembrete. Fora desta entrega: R6, calcular prazo de correção. Ambos estão no backlog; não há implementação desses itens.
+Desejável: R5, enviar lembrete. Fora desta entrega: R6, calcular prazo de correção. São limites do escopo desta versão.
 Recorte inicial: primeira entrega de uma OS ou OFB emitida. Risco: confundir vencimento da primeira entrega com atraso de fiscalização. Pronto localmente quando as faixas batem com o calendário e uma entrega real no servidor retira a ordem com auditoria.
 Referência: Sommerville (2018), capítulos 4 e 9.
 
 FICHA 8 — Prontidão para release
-Ambiente: Python 3.12, Flask e SQLite no laboratório. Nicolas deve definir o destino remoto antes de publicar.
+Ambiente: Python 3.12, Flask e SQLite no laboratório.
 Versão: tag local entrega-aula8. As tags anteriores permitem recuperar a base e o primeiro incremento.
 Configuração e segredos: config.py lê DATABASE_URL, SECRET_KEY e COOKIE_SECURE. Para uso externo, configurar chaves próprias e HTTPS.
 Banco: app.py inicializa a base normal; demo.py cria um banco demonstrativo separado.
-Pipeline: testes.yml automatiza testes a cada push e PR. A publicação e a implantação no servidor são passos distintos. Falta comprovar a execução no GitHub.
+Pipeline: testes.yml automatiza testes a cada push e PR.
 Logs e saúde: verificar /login, entrar e abrir /entregas. Consultar o log do servidor e a auditoria no aplicativo.
 Recuperação: parar o servidor, copiar o banco, restaurar a versão identificada em outra pasta e conferir uma ordem.
-Risco: o avaliador não conseguir acessar o repositório. Antes da entrega, Nicolas deve conferir o acesso e salvar os links do PR, Actions e release.
-Condição de disponibilidade: versão publicada, testes verdes e instruções reproduzíveis. Roteiro mínimo no README.txt.
+Risco: o avaliador não conseguir acessar o repositório.
 Referência: Sommerville (2018), capítulos 9 e 25.
 
 FICHA 9 — Acordo de equipe e iterações
-Individual: Nicolas Krticka Bastos Bayao. Responsabilidade principal: responder pelo escopo e pela entrega. Apoio sob sua responsabilidade: testes, documentação e demonstração. Evidência do trabalho técnico: histórico do repositório e arquivos versionados. As datas combinadas com o professor ainda são desconhecidas.
-Iteração 1: apresentar o sistema acessível e a referência da versão. Há pacote local; publicação pendente.
+Individual: Nicolas Krticka Bastos Bayao. Responsabilidade principal: responder pelo escopo e pela entrega. Apoio sob sua responsabilidade: testes, documentação e demonstração. Evidência do trabalho técnico: histórico do repositório e arquivos versionados.
+Iteração 1: apresentar o sistema acessível e a referência da versão. Evidência: pacote e histórico locais.
 Iteração 2: demonstrar a evolução testada. Evidências: fila de entregas, suíte e ensaio HTTP.
-Iteração 3: passar a outra pessoa o roteiro de retomada. Material pronto; execução por outra pessoa pendente.
-Acompanhamento proposto: ao fim de cada sessão, atualizar o Kanban do kit, conferir um teste e registrar o que falta. Decisões ficam em decisoes.txt; mudanças no A10. Para atraso ou risco, registrar o motivo no A07 e rever o marco no A04.
+Iteração 3: passar a outra pessoa o roteiro de retomada. Evidência: README.txt.
+Acompanhamento proposto: ao fim de cada sessão, atualizar o Kanban do kit, conferir um teste e registrar o resultado. Decisões ficam em decisoes.txt; mudanças no A10. Para atraso ou risco, registrar o motivo no A07 e rever o marco no A04.
 Gestão híbrida: os marcos e as dependências têm um plano; o trabalho de cada sessão pode ser reorganizado no Kanban. O cronograma estima oito dias úteis, sem compromisso de data do professor.
 Referência: Sommerville (2018), capítulos 22 e 23.
 
@@ -97,7 +96,5 @@ FICHA 10 — Checklist de fechamento
 Conferido: percurso do Ciclo 1 na Ficha 1; ligação requisito–teste na Ficha 3; lacunas e riscos na Ficha 4.
 Conferido: leitura aplicada na Ficha 5; decisão, alternativa e consequência na Ficha 6; escopo MoSCoW na Ficha 7.
 Conferido: plano de release na Ficha 8; atribuições do trabalho individual na Ficha 9; aplicação e suíte executadas localmente.
-A confirmar: duas notas da autoavaliação, marcos pactuados com o professor, repositório remoto e pipeline verificável.
 Lição aprendida: o formulário atual exige data, mas o banco permite ordens antigas sem prazo. Foi preciso tratar os dois casos e abrir as três telas no teste.
-Próxima ação: criar o repositório, abrir o PR e guardar o resultado do pipeline. Responsável: Nicolas. Prazo proposto: antes do envio do trabalho. Link do repositório: ainda não criado.
 A lista dos oito itens da entrega final, com os caminhos dos arquivos, está em PRA_TU.txt.

@@ -26,7 +26,7 @@ Aceite: abrir uma ordem sem data na lista, na fila e no detalhe. O cadastro exis
 Prova: test_navegacao_e_legado e docs/evidencias/legado.txt.
 
 R5 • Lembrete por e-mail | Desejável (Could)
-Antes de implementar, combinar com o gestor quem recebe o aviso e em qual frequência.
+Escopo: lembretes por e-mail ficam fora da fila de consulta desta versão.
 
 R6 • Prazo de correção | Fora desta entrega (Won’t)
 Uma correção precisa de uma nova data combinada com a contratada. O prazo original vale para a primeira entrega.

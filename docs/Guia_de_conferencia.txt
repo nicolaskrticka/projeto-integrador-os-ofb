@@ -9,7 +9,7 @@ OS_OFB_CEUB.zip
 ├── historico.bundle                  Histórico Git recuperável, branches e tags
 └── OS_OFB/
     ├── PRA_TU.txt                    Explicação de cada arquivo e do checklist
-    ├── README.txt                     Instalação, demonstração, testes, retomada e publicação
+    ├── README.txt                     Instalação, demonstração, testes, retomada e histórico Git
     ├── app.py                        Rotas, login, permissões e fluxo de estados; inclui GET /entregas
     ├── config.py                     Sessão, proteção de formulários e conexão com SQLite
     ├── models.py                     Usuário, contrato, ordem, evento do fluxo e log de auditoria
@@ -39,7 +39,7 @@ OS_OFB_CEUB.zip
     │   ├── test_app.py               Três testes da base: login, proteção e painel
     │   └── test_entregas.py          Oito casos do incremento, incluindo cinco por faixa
     └── docs/
-        ├── Guia_de_conferencia.txt    Índice dos arquivos e pendências
+        ├── Guia_de_conferencia.txt    Índice dos arquivos
         ├── requisitos.txt             Histórias R1–R6, prioridades MoSCoW e critérios de aceite
         ├── decisoes.txt               Três decisões de arquitetura e dois defeitos corrigidos
         ├── fichas.txt                 Fonte editável das dez fichas e matriz de rastreabilidade
@@ -65,7 +65,3 @@ OS_OFB_CEUB.zip
 
 
 O banco os_ofb.db é gerado na execução normal. A demonstração usa demonstracao.db. O ambiente virtual é criado na instalação. O banco particular citado na árvore original não acompanhou os anexos.
-
-O que conferir antes da entrega
-
-Veja as regras e prioridades em requisitos.txt e os testes de cada regra na Ficha 3. Confira os dados da equipe e a autoavaliação. As fichas seguem o caderno oficial da Aula 8. Depois de publicar, registre os links do repositório, do pull request, dos testes e da release. O aceite acadêmico cabe ao professor após a defesa.

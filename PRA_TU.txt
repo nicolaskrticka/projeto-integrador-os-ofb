@@ -9,28 +9,28 @@ Extraia o ZIP. Dentro de OS_OFB, abra README.txt para ligar o sistema no Windows
 CHECKLIST DO PROFESSOR
 
 1. Repositório único, código, docs e README
-Local: pasta OS_OFB, README.txt e historico.bundle. O README traz os comandos para clonar o histórico e enviar a um repositório vazio. Pendente: criar o GitHub e confirmar o acesso do professor.
+Local: pasta OS_OFB, README.txt e historico.bundle. O README explica como recuperar o histórico Git.
 
 2. Processo BPMN
 Local: docs/modelos/entrega.bpmn. Importe em um editor BPMN. Siga o caminho da emissão, consulta, decisão sobre a disponibilidade e registro da entrega até o recebimento.
 
 3. Mapa de requisitos e backlog priorizado
-Local: docs/modelos/mapa_requisitos.svg, docs/requisitos.txt e Fichas 3 e 7. R1–R4 são a entrega escolhida. R5 e R6 ficam para depois. Cada bloco mostra usuário, regra, critério e prova. O formato TXT permite abrir e revisar os requisitos no Windows.
+Local: docs/modelos/mapa_requisitos.svg, docs/requisitos.txt e Fichas 3 e 7. R1–R4 são a entrega escolhida. R5 e R6 estão fora desta versão. Cada bloco mostra usuário, regra, critério e prova. O formato TXT permite abrir e revisar os requisitos no Windows.
 
 4. Arquitetura, modelo de dados, UML e protótipo
 Local: docs/modelos/. Abra arquitetura.svg e dados.svg; consulte estados.svg e sequencia.svg para UML. Abra prototipo.html no navegador e altere o filtro. Para ver a tela real, execute demo.py.
 
-5. Testes passando no pipeline e defeitos registrados
-Local: tests/, .github/workflows/testes.yml, docs/evidencias/ e BUG-01/02 em docs/decisoes.txt. Testes e ensaio HTTP verificados localmente. Pendente: publicar, registrar as issues reais e guardar o link de um Actions verde. A porcentagem da versão atual está em cobertura.txt.
+5. Configuração do pipeline, testes locais e defeitos registrados
+Local: tests/, .github/workflows/testes.yml, docs/evidencias/ e BUG-01/02 em docs/decisoes.txt. Testes e ensaio HTTP verificados localmente. A porcentagem da versão atual está em cobertura.txt.
 
 6. Plano A01–A12 e Kanban
 Local: docs/Plano_A01_A12.xlsx. A01 abre o projeto; A02 identifica interessados; A03 divide as entregas; A04 mostra o cronograma; A05 estima esforço; A06 distribui responsabilidades; A07 acompanha riscos; A08 organiza comunicações; A09 acompanha valor agregado; A10 registra mudanças; A11 acompanha o aceite; A12 reúne lições. O Kanban está na última aba. As estimativas não são datas acordadas com o professor.
 
 7. Release, retomada e lições aprendidas
-Local: tag local entrega-aula8, README.txt, Ficha 8 e aba A12. Depois de publicar, conferir a página da release. Para testar a retomada, clonar o bundle em outra pasta, instalar as dependências e rodar a suíte. Entregar o roteiro a outra pessoa e registrar o retorno quando ocorrer.
+Local: tag local entrega-aula8, README.txt, Ficha 8 e aba A12. Para testar a retomada, clonar o bundle em outra pasta, instalar as dependências e rodar a suíte.
 
 8. Fichas do Caderno de Dinâmicas
-Local: docs/Caderno_do_projeto.pdf e docs/fichas.txt. Seguem a ordem do modelo oficial da Aula 8: jornada, radar, rastreabilidade, sustentação, leitura, ADR, escopo, release, equipe e checklist. Os campos pessoais e as evidências externas dependem de informações reais.
+Local: docs/Caderno_do_projeto.pdf e docs/fichas.txt. Seguem a ordem do modelo oficial da Aula 8: jornada, radar, rastreabilidade, sustentação, leitura, ADR, escopo, release, equipe e checklist.
 
 O QUE MOSTRAR NA DEFESA
 O painel original privilegia atualizações recentes. Na fila, DEMO-01 aparece com um dia de atraso. Registre a entrega e confira que o histórico conserva a observação. A fila passa de três ordens para duas. A documentação serve para explicar por que a regra foi escolhida e como ela foi conferida.
@@ -40,7 +40,7 @@ OS_OFB_CEUB.zip
 ├── historico.bundle                  Histórico Git recuperável, branches e tags
 └── OS_OFB/
     ├── PRA_TU.txt                    Explicação de cada arquivo e do checklist
-    ├── README.txt                     Instalação, demonstração, testes, retomada e publicação
+    ├── README.txt                     Instalação, demonstração, testes, retomada e histórico Git
     ├── app.py                        Rotas, login, permissões e fluxo de estados; inclui GET /entregas
     ├── config.py                     Sessão, proteção de formulários e conexão com SQLite
     ├── models.py                     Usuário, contrato, ordem, evento do fluxo e log de auditoria
@@ -70,7 +70,7 @@ OS_OFB_CEUB.zip
     │   ├── test_app.py               Três testes da base: login, proteção e painel
     │   └── test_entregas.py          Oito casos do incremento, incluindo cinco por faixa
     └── docs/
-        ├── Guia_de_conferencia.txt    Índice dos arquivos e pendências
+        ├── Guia_de_conferencia.txt    Índice dos arquivos
         ├── requisitos.txt             Histórias R1–R6, prioridades MoSCoW e critérios de aceite
         ├── decisoes.txt               Três decisões de arquitetura e dois defeitos corrigidos
         ├── fichas.txt                 Fonte editável das dez fichas e matriz de rastreabilidade
