@@ -1,1 +1,1 @@
-Servidor Flask local, HTTP e CSRF ativos. Usuário contratada. Login, consulta de três ordens, seleção da OS vencida, entrega com evidência e consulta das duas remanescentes confirmados.
+Servidor Flask local com CSRF ativo. Login como contratada, três ordens na fila, seleção de DEMO-01 com um dia de atraso, entrega com observação, estado recebimento provisório e duas ordens restantes confirmados.
