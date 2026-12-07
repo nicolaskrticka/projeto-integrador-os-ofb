@@ -77,7 +77,6 @@ pre.demo {
     padding: .5rem
 }
 
-/* Base legível para demonstrações sem acesso ao CDN. */
 body {
     margin: 0;
     font-family: system-ui, sans-serif;
@@ -136,7 +135,6 @@ main.container {
     }
 }
 
-/* Fila de primeiras entregas */
 .fila-cabecalho {
     margin-bottom: 1.5rem;
 }
@@ -196,7 +194,6 @@ main.container {
 }
 
 
-/* Leitura das tabelas nas telas de consulta. */
 .table-responsive {
     overflow-x: auto;
 }
