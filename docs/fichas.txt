@@ -1,7 +1,7 @@
 OS/OFB — CADERNO DE DINÂMICAS
 Nicolas Krticka Bastos Bayao | Trabalho individual
-Ciência da Computação - Engenharia de Software 
-Preenchimento baseado nas dez fichas do Caderno de Dinâmicas da Aula 8
+Ciência da Computação · Engenharia de Software · Turma B do enunciado · CEUB · 2026/2
+Preenchimento baseado nas dez fichas do Caderno de Dinâmicas da Aula 8, v2.0. Data da revisão: 07/12/2026.
 
 FICHA 1 — A jornada do Ciclo 1
 
@@ -110,7 +110,7 @@ Iteração 1: apresentar o sistema acessível e a referência da versão. Evidê
 Iteração 2: demonstrar a evolução testada. Evidências: fila de entregas, suíte e ensaio HTTP.
 Iteração 3: passar a outra pessoa o roteiro de retomada. Evidência: README.txt.
 Acompanhamento proposto: ao fim de cada sessão, atualizar o Kanban do kit, conferir um teste e registrar o resultado. Decisões ficam em decisoes.txt; mudanças no A10. Para atraso ou risco, registrar o motivo no A07 e rever o marco no A04.
-Gestão híbrida: os marcos e as dependências têm um plano; o trabalho de cada sessão pode ser reorganizado no Kanban. O cronograma estima oito dias úteis, sem compromisso de data do professor.
+Gestão híbrida: os marcos e as dependências têm um plano; o trabalho de cada sessão pode ser reorganizado no Kanban. O cronograma estima oito dias úteis.
 Referência: Sommerville (2018), capítulos 22 e 23.
 
 FICHA 10 — Checklist de fechamento
@@ -119,4 +119,3 @@ Conferido: percurso do Ciclo 1 na Ficha 1; ligação requisito–teste na Ficha 
 Conferido: leitura aplicada na Ficha 5; decisão, alternativa e consequência na Ficha 6; escopo MoSCoW na Ficha 7.
 Conferido: plano de release na Ficha 8; atribuições do trabalho individual na Ficha 9; aplicação e suíte executadas localmente.
 Lição aprendida: o formulário atual exige data, mas o banco permite ordens antigas sem prazo. Foi preciso tratar os dois casos e abrir as três telas no teste.
-A lista dos oito itens da entrega final, com os caminhos dos arquivos, está em PRA_TU.txt.
