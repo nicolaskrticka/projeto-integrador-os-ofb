@@ -1,0 +1,41 @@
+DECISÕES E DEFEITOS DO OS/OFB
+
+ADR-01 • Calcular o prazo quando a fila é aberta
+Estado: aceita.
+Contexto: uma OS que vence hoje pode estar atrasada amanhã sem que ninguém edite o registro.
+Escolha: comparar o prazo salvo com a data local de Brasília durante a consulta.
+Alternativa: salvar uma coluna de urgência e atualizá-la diariamente. Isso exigiria outra rotina e poderia deixar a classificação desatualizada.
+Consequência: o filtro e a tabela usam a mesma regra. A consulta recalcula a faixa, o que deve ser medido se o volume de ordens crescer.
+Prova: consultar_entregas, em entregas.py, e test_faixas_e_ordem.
+
+ADR-02 • Registrar a entrega no detalhe da ordem
+Estado: aceita.
+Contexto: a tela existente já verifica o perfil e exige uma observação.
+Escolha: a fila leva ao detalhe. A mesma operação grava o estado, o evento e a auditoria.
+Alternativa: criar outro comando de entrega na fila. Isso duplicaria a manutenção das permissões.
+Consequência: a contratada abre mais uma tela, mas há um só caminho para registrar a entrega.
+Prova: test_entrega_com_auditoria e test_gestor_consulta_sem_entregar.
+
+ADR-03 • Acompanhar só a primeira entrega
+Estado: aceita para o laboratório.
+Contexto: a ordem tem um prazo original, mas cada correção precisaria de um novo prazo.
+Escolha: incluir somente ordens emitidas e usar sete dias corridos para a faixa de atenção.
+Alternativa: incluir toda ordem ainda não paga. Isso trataria como entrega pendente uma ordem já recebida.
+Consequência: correções seguem no fluxo original. A janela de sete dias ainda depende de validação com usuários.
+Prova: testes com ordens em correção e pagas, em tests/test_entregas.py.
+
+Fundamentação: Sommerville, Engenharia de software, 10ª ed., capítulo 6, conforme o Caderno de Dinâmicas da Aula 8. Para o formato do registro, material da AWS sobre ADRs fornecido em aula.
+
+DEFEITOS CORRIGIDOS
+
+BUG-01 • Abertura de ordem sem data
+Sintoma: a lista e o detalhe tentavam formatar um prazo vazio.
+Correção: tratar explicitamente a ausência de data.
+Conferência: test_navegacao_e_legado.
+
+BUG-02 • Testes usavam o banco de trabalho
+Sintoma: ao importar a aplicação, os testes podiam inicializar o banco local.
+Correção: conftest.py configura um banco em memória antes de carregar a aplicação.
+Conferência: executar pytest numa cópia nova e verificar que os_ofb.db não foi criado.
+
+Estes registros acompanham o código. Os números das issues remotas dependem da publicação no GitHub.

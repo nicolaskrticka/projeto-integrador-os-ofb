@@ -1,0 +1,32 @@
+FILA DE ENTREGAS — MAPA DE REQUISITOS E BACKLOG
+
+O painel da aula lista as oito ordens atualizadas por último. Uma ordem vencida pode ficar fora dele. A fila usa o prazo da primeira entrega para ajudar o gestor a decidir qual ordem cobrar.
+
+R1 • Priorizar ordens emitidas | Obrigatório (Must)
+Quem usa: gestor do contrato.
+Regra: mostrar só ordens no estado emitida. Ordenar pela data mais antiga, desempatar pelo número e deixar as ordens sem data no fim.
+Aceite: antes de hoje é atraso; de hoje até sete dias corridos é prazo próximo; a partir do oitavo dia é futuro. A tela mostra o objeto e quanto tempo falta ou há quanto tempo venceu. A data de referência é a de Brasília.
+Prova: entregas.py e test_faixas_e_ordem.
+
+R2 • Registrar a primeira entrega | Obrigatório (Must)
+Quem usa: contratada.
+Regra: abrir a ordem pela fila e registrar a entrega com uma observação.
+Aceite: a ordem sai da fila, passa a recebimento provisório e deixa evento e registro de auditoria. O gestor consegue consultar mas não registrar a entrega.
+Prova: test_entrega_com_auditoria e test_gestor_consulta_sem_entregar.
+
+R3 • Filtrar por prazo | Importante (Should)
+Quem usa: fiscal.
+Regra: consultar todas as ordens ou escolher uma das quatro faixas.
+Aceite: o filtro mantém a seleção, mostra mensagem quando não há resultados e permite voltar à fila completa. Uma faixa desconhecida retorna erro 400.
+Prova: test_navegacao_e_legado, test_faixas_e_ordem e test_entrega_com_auditoria.
+
+R4 • Consultar ordens antigas | Obrigatório (Must)
+Quem usa: gestor.
+Aceite: abrir uma ordem sem data na lista, na fila e no detalhe. O cadastro existente deve continuar legível sem migração.
+Prova: test_navegacao_e_legado e docs/evidencias/legado.txt.
+
+R5 • Lembrete por e-mail | Desejável (Could)
+Antes de implementar, combinar com o gestor quem recebe o aviso e em qual frequência.
+
+R6 • Prazo de correção | Fora desta entrega (Won’t)
+Uma correção precisa de uma nova data combinada com a contratada. O prazo original vale para a primeira entrega.

@@ -1,1 +1,47 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Protótipo · Fila de entregas</title><style>body{font:18px system-ui;color:#111111;background:white;margin:0}header{background:white;color:black;border-bottom:1px solid black;padding:1rem 7%}main{max-width:820px;margin:3rem auto;padding:1rem}table{background:white;width:100%;border-collapse:collapse;margin-top:1rem}td,th,summary{padding:1rem;text-align:left}th{border-bottom:2px solid #303030}select{font:inherit}summary{cursor:pointer}small{color:#444444}</style><header>OS/OFB · Protótipo navegável</header><main><h1>Fila de entregas</h1><p>Referência de exemplo em Brasília, 06/12/2026.</p><label>Prazo de entrega <select id="faixa"><option>Todas as faixas</option><option>Vencidas</option><option>Vencem em até 7 dias</option></select></label><table><thead><tr><th>Ordem e contrato</th><th>Prazo</th><th>Situação</th></tr></thead><tbody><tr><td><details><summary>OS 014</summary>CT-001 · Revisão de equipamento</details></td><td>05/12/2026</td><td>Vencidas</td></tr><tr><td><details><summary>OFB 015</summary>CT-001 · Entrega de monitores</details></td><td>13/12/2026</td><td>Vencem em até 7 dias</td></tr></tbody></table><p><small>Dados fictícios. Selecione uma faixa ou abra uma ordem para consultar seu objeto.</small></p></main><script>const faixa=document.querySelector('select');faixa.onchange=()=>document.querySelectorAll('tbody tr').forEach(row=>row.hidden=faixa.selectedIndex>0&&row.lastElementChild.textContent!==faixa.value)</script></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Protótipo da fila de entregas</title>
+    <link rel="stylesheet" href="prototipo.css">
+    <script src="prototipo.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Fila de entregas</h1>
+        <p>Exemplo para 7 de dezembro de 2026. Abra uma ordem para consultar o objeto.</p>
+        <label for="faixa">Prazo de entrega</label>
+        <select id="faixa">
+            <option value="todas">Todas as faixas</option>
+            <option value="vencida">Vencidas</option>
+            <option value="proxima">Vencem em até 7 dias</option>
+            <option value="futura">Após 7 dias</option>
+            <option value="sem_prazo">Sem prazo</option>
+        </select>
+        <section aria-label="Ordens da seleção">
+            <table>
+                <caption id="total" aria-live="polite">3 ordens</caption>
+                <thead>
+                    <tr><th>Ordem e objeto</th><th>Contrato</th><th>Prazo</th><th>Tempo até a entrega</th></tr>
+                </thead>
+                <tbody>
+                    <tr data-grupo="vencida">
+                        <td><details><summary>OS DEMO-01</summary>Revisar os projetores</details></td>
+                        <td>CT-001</td><td>06/12/2026</td><td>1 dia de atraso</td>
+                    </tr>
+                    <tr data-grupo="proxima">
+                        <td><details><summary>OFB DEMO-02</summary>Entregar cabos de rede</details></td>
+                        <td>CT-001</td><td>14/12/2026</td><td>Faltam 7 dias</td>
+                    </tr>
+                    <tr data-grupo="futura">
+                        <td><details><summary>OS DEMO-03</summary>Instalar os monitores</details></td>
+                        <td>CT-001</td><td>15/12/2026</td><td>Faltam 8 dias</td>
+                    </tr>
+                    <tr id="vazio" hidden><td colspan="4">Nenhuma entrega nesta seleção.</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
