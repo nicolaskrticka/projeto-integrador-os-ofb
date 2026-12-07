@@ -8,7 +8,6 @@ Para apresentar, abra Defesa.pdf. Para estudar, leia Caderno_do_projeto.pdf. O p
 OS_OFB_CEUB.zip
 ├── historico.bundle                  Histórico Git recuperável, branches e tags
 └── OS_OFB/
-    ├── PRA_TU.txt                    Explicação de cada arquivo e do checklist
     ├── README.txt                     Instalação, demonstração, testes, retomada e histórico Git
     ├── app.py                        Rotas, login, permissões e fluxo de estados; inclui GET /entregas
     ├── config.py                     Sessão, proteção de formulários e conexão com SQLite
