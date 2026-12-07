@@ -1,22 +1,14 @@
-# Registro de decisões e defeitos
+# Decisões do projeto
 
-## ADR-01 · Consultar o prazo no momento da leitura — aceita
+**ADR-01 · Calcular o prazo ao abrir a fila.** Uma ordem que vence hoje estará atrasada amanhã, mesmo que ninguém a edite. Por isso, a consulta compara o prazo com a data de Brasília cada vez que a tela é aberta. Se a base crescer, será preciso medir o tempo dessa consulta.
 
-O estado emitida e due_date já persistem em ServiceOrder. Uma coluna de urgência exigiria atualização à meia-noite, inclusive quando ninguém edita a ordem. A consulta calcula a faixa em um CASE SQL usando uma única data civil de Brasília. Filtro e apresentação usam a mesma expressão. O custo é recalcular a classificação a cada consulta. Uma evolução para base volumosa deve medir latência e plano de execução antes de introduzir paginação ou índice composto.
+**ADR-02 · Registrar a entrega na tela que já existia.** A fila leva ao detalhe da ordem. Ali o sistema já confere quem pode entregar, pede uma observação e salva o histórico. Manter essa ação em uma única tela facilita futuras mudanças. A separação entre a tela e a regra segue a ideia apresentada por Martin Fowler em *Presentation Domain Data Layering* (2015).
 
-## ADR-02 · Reaproveitar a transição entregar — aceita
+**ADR-03 · Acompanhar a primeira entrega.** Depois que a contratada entrega, a ordem segue para recebimento provisório. Uma nova cobrança por correção exigiria outro prazo. Os sete dias corridos são uma escolha para a demonstração e ainda precisam ser avaliados com usuários.
 
-A consulta leva ao detalhe. A rota já verifica o papel e a observação, altera o estado e grava evento e auditoria na mesma transação. Duplicar o comando na nova tela criaria dois pontos de manutenção. A separação entre apresentação e lógica segue Martin Fowler, *Presentation Domain Data Layering* (2015). Aqui, apresentar e registrar são responsabilidades diferentes.
+## Dois problemas encontrados
 
-## ADR-03 · Primeira entrega e calendário — aceita para o laboratório
-
-O objeto deixa a fila em recebimento_provisorio. O caso demanda_correcao precisaria de vencimento próprio para entrar em uma fila de retrabalho. Hoje e o sétimo dia contam como próximos. Sete dias corridos são uma decisão de produto para a demonstração. A equipe deve validar a janela e o escopo de visibilidade com os responsáveis antes de usar dados reais.
-
-## Registro local de issues
-
-| ID | Constatação na base | Correção | Verificação |
-|---|---|---|---|
-| BUG-01 | O modelo admite prazo nulo. Lista e detalhe chamavam strftime diretamente e falhavam ao exibir tal registro. | Texto “Sem prazo” nas telas e grupo próprio na consulta. | test_navegacao_e_legado |
-| BUG-02 | A suíte importava app sem isolar o banco. O seed executado na importação podia criar registros no arquivo de uso local. | conftest define um banco em memória antes da importação. | Rodar o pytest em cópia limpa sem os_ofb.db e conferir que ele continua ausente. |
-
-As entradas são registros versionados locais. A abertura de issues no GitHub depende do acesso ao repositório remoto.
+| Registro | O que acontecia | Correção e conferência |
+|---|---|---|
+| BUG-01 | A lista e o detalhe tentavam formatar uma data vazia e falhavam. | As telas mostram “Sem prazo”. O teste test_navegacao_e_legado abre esse registro. |
+| BUG-02 | Ao iniciar os testes, o sistema podia criar dados no banco usado pelo aplicativo. | Os testes usam um banco em memória. Em uma cópia nova, rodar a suíte mantém a pasta sem os_ofb.db. |

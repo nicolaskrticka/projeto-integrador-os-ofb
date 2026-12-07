@@ -1,16 +1,14 @@
-# Da emissão à primeira entrega
+# O que a fila precisa fazer
 
-**Problema observado no código-base.** O painel mostra as oito últimas atualizações. A consulta de ordens filtra por texto e estado, mas a data de atualização decide a posição na lista. Uma OS antiga e vencida pode ficar abaixo de uma OFB recém-emitida. Esta hipótese vem da leitura do código e foi verificada com dados sintéticos. O impacto em usuários reais ainda precisa de validação.
+O painel da aula mostra as oito ordens atualizadas por último. Uma ordem vencida há dias pode ficar fora dessa lista. A proposta é dar ao gestor uma tela para decidir qual entrega cobrar primeiro.
 
-**Objetivo do incremento 1.1.0.** Identificar a próxima entrega a cobrar em uma única consulta. A unidade de análise é a primeira entrega de uma ordem emitida. A data original não representa um prazo de correção nem de pagamento. A fila atende aos perfis autenticados que já consultam o cadastro global no laboratório.
-
-| ID e prioridade | História de usuário | Critério observável |
+| Item e prioridade (MoSCoW) | Quem precisa e para quê | Como conferir |
 |---|---|---|
-| R1 · Must | Como gestor, quero ver entregas pendentes por urgência para decidir a próxima cobrança. | Somente emitidas. Antes de hoje = vencida. De hoje até D+7 inclusive = próxima. Depois = futura. Sem data = sem prazo. Ordem por prazo, nulos no fim, número como desempate. |
-| R2 · Must | Como contratada, quero abrir a ordem da fila e registrar a entrega. | O link abre o detalhe original. Uma entrega válida gera evento e auditoria e remove a ordem da fila. Perfil sem atribuição não registra entrega. |
-| R3 · Should | Como fiscal, quero restringir a consulta por faixa para preparar o acompanhamento. | Filtro por cada faixa ou todas, estado vazio explícito, valores desconhecidos rejeitados. |
-| R4 · Must | Como gestor, quero consultar ordens anteriores à atualização. | Banco com o esquema fornecido abre sem migração. Prazo nulo é legível na fila, lista e detalhe. |
-| R5 · Could | Como gestor, quero receber um resumo por e-mail. | Futuro. Exigiria destinatários, frequência e confirmação de entrega. |
-| R6 · Won’t nesta versão | Como fiscal, quero controlar o prazo de cada correção. | Depende de nova data pactuada por ciclo de correção. |
+| R1 · Must | O gestor quer ver as entregas em ordem de prazo. | Só entram ordens emitidas. Ontem já venceu. Hoje até o 7º dia entram na mesma faixa. Do 8º dia em diante, a entrega é futura. Sem data fica no fim. Em caso de empate, vale o número da ordem. |
+| R2 · Must | A contratada quer abrir a ordem e registrar a entrega. | Depois do registro com observação, a ordem sai da fila. O histórico mostra a entrega e a auditoria registra a mudança. O gestor pode consultar. |
+| R3 · Should | O fiscal quer consultar uma faixa de cada vez. | Cada filtro mostra as ordens daquela faixa. Se não houver nenhuma, aparece uma mensagem. O sistema rejeita filtros inválidos. |
+| R4 · Must | O gestor precisa abrir ordens antigas. | Uma ordem sem data aparece como “Sem prazo” na fila, na lista e no detalhe. |
+| R5 · Could | O gestor gostaria de receber lembretes por e-mail. | Ideia para uma próxima versão. Falta definir quem recebe e com que frequência. |
+| R6 · Won’t nesta versão | O fiscal gostaria de acompanhar o prazo de correção. | Esse prazo precisa ser combinado a cada correção. |
 
-Modelo incremental: manter o fluxo existente, entregar uma consulta vertical e demonstrá-la com uma transição real. O recorte reduz a quantidade de mudanças no banco e permite testar o valor do incremento separadamente.
+A evolução foi feita em uma etapa pequena. O sistema já sabia registrar entregas. A mudança foi usar os dados existentes para encontrá-las por prazo.

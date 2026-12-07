@@ -1,11 +1,11 @@
-# OS/OFB · Guia de conferência da opção A
+# Onde encontrar cada parte do trabalho
 
-O sistema de aula já registrava contratos, ordens, entregas, fiscalização, pagamento e auditoria. O novo menu **Fila de entregas** responde à pergunta do gestor: qual primeira entrega devo acompanhar agora? O exemplo executável está em demo.py.
+Para apresentar, abra **Defesa.pdf**. Para estudar, leia **Caderno_do_projeto.pdf**. O plano da disciplina está em **Plano_A01_A12.xlsx**. Para ligar o sistema no Windows, siga o **README.md** na pasta OS_OFB.
 
 ## Árvore comentada do pacote
 
 ```text
-Projeto_Integrador_OS_OFB_revisado.zip
+OS_OFB_docs_simples.zip
 ├── historico.bundle                  Histórico Git recuperável, branches e tags
 └── OS_OFB/
     ├── README.md                     Instalação, demonstração, testes, retomada e publicação
@@ -62,21 +62,6 @@ Projeto_Integrador_OS_OFB_revisado.zip
 
 O banco os_ofb.db é gerado na execução normal. A demonstração usa demonstracao.db. O ambiente virtual é criado na instalação. O banco particular citado na árvore original não acompanhou os anexos.
 
-## Mapa de requisitos
+## O que conferir antes da entrega
 
-| Objetivo do usuário | Ator | História | Saída observável | Evidência |
-|---|---|---|---|---|
-| Encontrar a próxima cobrança | Gestor | R1 · essencial | Ordens emitidas, vencidas primeiro; datas ausentes no final | teste de faixas e ordenação |
-| Agir sobre a pendência | Contratada | R2 · essencial | Entrega com observação, evento e auditoria; ordem sai da fila | teste de entrega, teste do papel gestor, ensaio HTTP |
-| Separar a carga de acompanhamento | Fiscal | R3 · importante | Filtrar por vencida, próxima, futura ou sem prazo | casos por faixa, navegação e lista vazia |
-| Consultar registros anteriores | Gestor | R4 · essencial | Exibição de ordem sem data, inclusive ao abrir o detalhe | teste de navegação e evidência de banco legado |
-| Receber lembretes | Gestor | R5 · possível evolução | Resumo por e-mail | Backlog futuro |
-| Acompanhar retrabalho | Fiscal | R6 · fora desta versão | Prazo próprio por correção | Backlog futuro |
-
-## O que a avaliação ainda depende de verificar
-
-1. O pacote contém commits, branches, tag e integração local. Para o GitHub, faltam o destino, o envio, PR, issues dos defeitos, execução verde do Actions e release publicada.
-2. As dez fichas são uma adaptação à rubrica. O arquivo original do Caderno de Dinâmicas é necessário para conferir a correspondência de cada campo. O kit Excel oficial é um documento separado.
-3. Registrar a identificação verdadeira dos integrantes e os aceites quando ocorrerem. O cronograma é uma estimativa de referência. A planilha distingue esforço orçado de horas reais ainda sem apontamento.
-4. O Kanban documenta o fechamento e o burndown usa marcos Git. Apresentações anteriores e evolução semanal do quadro dependem de registros reais da turma.
-5. Os slides e o roteiro apoiam a apresentação de 15 a 20 minutos. A defesa, as perguntas individuais e o aceite do professor dependem da participação do aluno.
+Veja as regras e prioridades em requisitos.md e os testes de cada regra na Ficha 3. Confira os nomes da equipe e o formato das fichas com a disciplina. Depois de publicar, registre os links do repositório, do pull request, dos testes e da release. O aceite acadêmico cabe ao professor após a defesa.
