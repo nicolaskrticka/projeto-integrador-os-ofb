@@ -1,0 +1,95 @@
+PRA TU — COMO ENTENDER E ENTREGAR O PROJETO
+Nicolas Krticka Bastos Bayao · Trabalho individual · Opção A
+
+O sistema de aula já controla o caminho de uma ordem, da emissão ao pagamento. O acréscimo desta versão é a fila de primeiras entregas. O gestor pode localizar atrasos. A contratada abre o detalhe e registra a entrega. Uma ordem entregue sai da fila e continua no fluxo normal de fiscalização.
+
+COMECE AQUI
+Extraia o ZIP. Dentro de OS_OFB, abra README.txt para ligar o sistema no Windows. A pasta docs contém o material da disciplina. Para estudar, leia Caderno_do_projeto.pdf. Para apresentar, abra Defesa.pdf. O bundle, ao lado da pasta, serve para recuperar o histórico Git.
+
+CHECKLIST DO PROFESSOR
+
+1. Repositório único, código, docs e README
+Local: pasta OS_OFB, README.txt e historico.bundle. O README explica como recuperar o histórico Git.
+
+2. Processo BPMN
+Local: docs/modelos/entrega.bpmn. Importe em um editor BPMN. Siga o caminho da emissão, consulta, decisão sobre a disponibilidade e registro da entrega até o recebimento.
+
+3. Mapa de requisitos e backlog priorizado
+Local: docs/modelos/mapa_requisitos.svg, docs/requisitos.txt e Fichas 3 e 7. R1–R4 são a entrega escolhida. R5 e R6 estão fora desta versão. Cada bloco mostra usuário, regra, critério e prova. O formato TXT permite abrir e revisar os requisitos no Windows.
+
+4. Arquitetura, modelo de dados, UML e protótipo
+Local: docs/modelos/. Abra arquitetura.svg e dados.svg; consulte estados.svg e sequencia.svg para UML. Abra prototipo.html no navegador e altere o filtro. Para ver a tela real, execute demo.py.
+
+5. Configuração do pipeline, testes locais e defeitos registrados
+Local: tests/, .github/workflows/testes.yml, docs/evidencias/ e BUG-01/02 em docs/decisoes.txt. Testes e ensaio HTTP verificados localmente. A porcentagem da versão atual está em cobertura.txt.
+
+6. Plano A01–A12 e Kanban
+Local: docs/Plano_A01_A12.xlsx. A01 abre o projeto; A02 identifica interessados; A03 divide as entregas; A04 mostra o cronograma; A05 estima esforço; A06 distribui responsabilidades; A07 acompanha riscos; A08 organiza comunicações; A09 acompanha valor agregado; A10 registra mudanças; A11 acompanha o aceite; A12 reúne lições. O Kanban está na última aba. As estimativas não são datas acordadas com o professor.
+
+7. Release, retomada e lições aprendidas
+Local: tag local entrega-aula8, README.txt, Ficha 8 e aba A12. Para testar a retomada, clonar o bundle em outra pasta, instalar as dependências e rodar a suíte.
+
+8. Fichas do Caderno de Dinâmicas
+Local: docs/Caderno_do_projeto.pdf e docs/fichas.txt. Seguem a ordem do modelo oficial da Aula 8: jornada, radar, rastreabilidade, sustentação, leitura, ADR, escopo, release, equipe e checklist.
+
+O QUE MOSTRAR NA DEFESA
+O painel original privilegia atualizações recentes. Na fila, DEMO-01 aparece com um dia de atraso. Registre a entrega e confira que o histórico conserva a observação. A fila passa de três ordens para duas. A documentação serve para explicar por que a regra foi escolhida e como ela foi conferida.
+
+ARQUIVO POR ARQUIVO
+OS_OFB_CEUB.zip
+├── historico.bundle                  Histórico Git recuperável, branches e tags
+└── OS_OFB/
+    ├── PRA_TU.txt                    Explicação de cada arquivo e do checklist
+    ├── README.txt                     Instalação, demonstração, testes, retomada e histórico Git
+    ├── app.py                        Rotas, login, permissões e fluxo de estados; inclui GET /entregas
+    ├── config.py                     Sessão, proteção de formulários e conexão com SQLite
+    ├── models.py                     Usuário, contrato, ordem, evento do fluxo e log de auditoria
+    ├── forms.py                      Entrada e validação de login, contratos, ordens e transições
+    ├── entregas.py                   Regra nova: seleção, classificação e ordenação dos prazos
+    ├── demo.py                       Cria três ordens fictícias em um banco separado
+    ├── requirements.txt              Dependências e versões para instalar o projeto
+    ├── .gitignore                    Exclusões de banco, ambiente e arquivos temporários
+    ├── .coveragerc                   Define o código considerado na medição da cobertura
+    ├── .github/workflows/testes.yml   Receita para executar testes e cobertura no GitHub Actions
+    ├── static/
+    │   └── style.css                 Estilos das telas
+    ├── templates/
+    │   ├── base.html                 Estrutura comum e menu com a nova fila
+    │   ├── login.html                Entrada por usuário e senha
+    │   ├── dashboard.html            Painel com indicadores e últimas atualizações
+    │   ├── contracts.html            Listagem de contratos e acesso ao cadastro
+    │   ├── form.html                 Formulário reutilizado em cadastros e edição
+    │   ├── orders.html               Lista de ordens, busca e filtro por estado
+    │   ├── entregas.html             Nova fila, filtro por prazo e acesso à ordem
+    │   ├── order_detail.html         Detalhe, ação permitida e histórico da ordem
+    │   ├── reports.html              Relatório por estado e acesso à exportação
+    │   ├── audit.html                Consulta de auditoria para perfis autorizados
+    │   └── error.html                Página dos erros tratados pela aplicação
+    ├── tests/
+    │   ├── conftest.py               Configura SQLite em memória para a suíte
+    │   ├── test_app.py               Três testes da base: login, proteção e painel
+    │   └── test_entregas.py          Oito casos do incremento, incluindo cinco por faixa
+    └── docs/
+        ├── Guia_de_conferencia.txt    Índice dos arquivos
+        ├── requisitos.txt             Histórias R1–R6, prioridades MoSCoW e critérios de aceite
+        ├── decisoes.txt               Três decisões de arquitetura e dois defeitos corrigidos
+        ├── fichas.txt                 Fonte editável das dez fichas e matriz de rastreabilidade
+        ├── Caderno_do_projeto.pdf    Versão para leitura das fichas, da jornada à retrospectiva
+        ├── Plano_A01_A12.xlsx        Kit oficial com as 12 abas de gestão e Kanban
+        ├── Defesa.pdf                Apresentação da evolução e das evidências
+        ├── evidencias/
+        │   ├── testes.txt            Resultado local do pytest
+        │   ├── cobertura.txt         Medição de cobertura por módulo
+        │   ├── http.txt              Resultado do ensaio de entrega com sessão e CSRF
+        │   └── legado.txt            Resultado da leitura de uma ordem criada na versão-base
+        └── modelos/
+            ├── mapa_requisitos.svg   Atores, requisitos e prioridades da evolução
+            ├── entrega.bpmn          Processo de negócio importável em editor BPMN
+            ├── arquitetura.dot       Fonte editável do desenho dos componentes
+            ├── arquitetura.svg       Diagrama de arquitetura pronto para abrir
+            ├── dados.dot             Fonte editável do modelo de dados
+            ├── dados.svg             Entidades, chaves e relacionamentos
+            ├── estados.svg e sequencia.svg   Diagramas UML para abrir no navegador
+            ├── prototipo.css e prototipo.js  Estilo e filtro do protótipo
+            ├── uml.txt                UML de estados e sequência em Mermaid
+            └── prototipo.html        Protótipo navegável com dados fictícios

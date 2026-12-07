@@ -1,0 +1,9 @@
+[run]
+include =
+    */app.py
+    */models.py
+    */forms.py
+    */config.py
+    */entregas.py
+omit =
+    */site-packages/*

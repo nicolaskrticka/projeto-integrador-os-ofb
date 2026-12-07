@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" targetNamespace="urn:ceub:osofb" id="DefEntregas">
+  <bpmn:process id="Entrega" isExecutable="false" name="Acompanhamento da primeira entrega">
+    <bpmn:startEvent id="inicio" name="Contrato disponível">
+      <bpmn:outgoing>F0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="emitir" name="Gestor emite OS/OFB">
+      <bpmn:incoming>F0</bpmn:incoming>
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="consultar" name="Contratada consulta fila">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="decidir" name="Objeto disponível?">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateCatchEvent id="aguardar" name="Próxima consulta">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Espera"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="registrar" name="Contratada registra entrega">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="conferir" name="Fiscal registra recebimento provisório">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="fim" name="Segue para avaliação">
+      <bpmn:incoming>F7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F0" sourceRef="inicio" targetRef="emitir"/>
+    <bpmn:sequenceFlow id="F1" sourceRef="emitir" targetRef="consultar"/>
+    <bpmn:sequenceFlow id="F2" sourceRef="consultar" targetRef="decidir"/>
+    <bpmn:sequenceFlow id="F3" sourceRef="decidir" targetRef="aguardar" name="Ainda não"/>
+    <bpmn:sequenceFlow id="F4" sourceRef="aguardar" targetRef="consultar"/>
+    <bpmn:sequenceFlow id="F5" sourceRef="decidir" targetRef="registrar" name="Sim"/>
+    <bpmn:sequenceFlow id="F6" sourceRef="registrar" targetRef="conferir"/>
+    <bpmn:sequenceFlow id="F7" sourceRef="conferir" targetRef="fim"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagrama">
+    <bpmndi:BPMNPlane id="Plano" bpmnElement="Entrega">
+      <bpmndi:BPMNShape id="inicioDI" bpmnElement="inicio">
+        <dc:Bounds x="60" y="140" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="emitirDI" bpmnElement="emitir">
+        <dc:Bounds x="150" y="125" width="135" height="65"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="consultarDI" bpmnElement="consultar">
+        <dc:Bounds x="350" y="125" width="150" height="65"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="decidirDI" bpmnElement="decidir">
+        <dc:Bounds x="570" y="135" width="45" height="45"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="aguardarDI" bpmnElement="aguardar">
+        <dc:Bounds x="415" y="30" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="registrarDI" bpmnElement="registrar">
+        <dc:Bounds x="690" y="125" width="160" height="65"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="conferirDI" bpmnElement="conferir">
+        <dc:Bounds x="920" y="125" width="175" height="65"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fimDI" bpmnElement="fim">
+        <dc:Bounds x="1160" y="140" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="E0" bpmnElement="F0">
+        <di:waypoint x="96" y="158"/>
+        <di:waypoint x="150" y="158"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E1" bpmnElement="F1">
+        <di:waypoint x="285" y="158"/>
+        <di:waypoint x="350" y="158"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E2" bpmnElement="F2">
+        <di:waypoint x="500" y="158"/>
+        <di:waypoint x="570" y="158"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E3" bpmnElement="F3">
+        <di:waypoint x="592" y="135"/>
+        <di:waypoint x="592" y="48"/>
+        <di:waypoint x="451" y="48"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E4" bpmnElement="F4">
+        <di:waypoint x="433" y="66"/>
+        <di:waypoint x="433" y="125"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E5" bpmnElement="F5">
+        <di:waypoint x="615" y="158"/>
+        <di:waypoint x="690" y="158"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E6" bpmnElement="F6">
+        <di:waypoint x="850" y="158"/>
+        <di:waypoint x="920" y="158"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E7" bpmnElement="F7">
+        <di:waypoint x="1095" y="158"/>
+        <di:waypoint x="1160" y="158"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

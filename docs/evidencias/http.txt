@@ -1,0 +1,1 @@
+Servidor Flask local com CSRF ativo. Login como contratada, três ordens na fila, seleção de DEMO-01 com um dia de atraso, entrega com observação, estado recebimento provisório e duas ordens restantes confirmados.

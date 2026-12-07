@@ -1,0 +1,15 @@
+digraph G {
+    graph [pad=.3,nodesep=.5,ranksep=.7,bgcolor="white"];
+     node [shape=box,style="solid",fillcolor="#ffffff",color="#222222",fontname="DejaVu Sans"];
+    edge [fontname="DejaVu Sans",fontsize=10,color="#222222"];
+    rankdir=TB;
+     browser[label="Navegador · formulário GET"];
+     route[label="Flask · GET /entregas\nSessão, faixa e data de Brasília"];
+     rule[label="entregas.py · classificação e consulta"];
+     db[label="SQLite · ordens e contratos",shape=cylinder];
+     ui[label="Jinja · tabela e ligação ao detalhe"];
+     browser->route;
+     route->rule;
+     rule->db[label=" SELECT"];
+    route->ui[label=" linhas + faixa"];
+}

@@ -1,1 +1,211 @@
-body{background:#f4f7fb;color:#152238}.navbar{background:#0a0e1a!important}.brand-accent{color:#D0008A}.card{border:0;border-radius:16px;box-shadow:0 8px 24px rgba(10,14,26,.08)}.kpi{border-top:4px solid #D0008A}.status{font-size:.78rem;padding:.35rem .65rem;border-radius:999px;background:#e2e8f0}.timeline{border-left:3px solid #D0008A;padding-left:1rem}.timeline-item{margin-bottom:1rem}.footer{color:#64748b;font-size:.85rem}.btn-primary{background:#4A0D4A;border-color:#4A0D4A}pre.demo{background:#0a0e1a;color:#dbeafe;padding:1rem;border-radius:12px}.table thead{background:#0a0e1a;color:white}.required:after{content:' *';color:#dc2626}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:1rem;top:1rem;z-index:9999;background:white;padding:.5rem}
+body {
+    background: #f4f7fb;
+    color: #152238
+}
+
+.navbar {
+    background: #0a0e1a !important
+}
+
+.brand-accent {
+    color: #D0008A
+}
+
+.card {
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(10, 14, 26, .08)
+}
+
+.kpi {
+    border-top: 4px solid #D0008A
+}
+
+.status {
+    font-size: .78rem;
+    padding: .35rem .65rem;
+    border-radius: 999px;
+    background: #e2e8f0
+}
+
+.timeline {
+    border-left: 3px solid #D0008A;
+    padding-left: 1rem
+}
+
+.timeline-item {
+    margin-bottom: 1rem
+}
+
+.footer {
+    color: #64748b;
+    font-size: .85rem
+}
+
+.btn-primary {
+    background: #4A0D4A;
+    border-color: #4A0D4A
+}
+
+pre.demo {
+    background: #0a0e1a;
+    color: #dbeafe;
+    padding: 1rem;
+    border-radius: 12px
+}
+
+.table thead th {
+    background: #eee;
+    color: #111;
+}
+
+.required:after {
+    content: ' *';
+    color: #dc2626
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px
+}
+
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 9999;
+    background: white;
+    padding: .5rem
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+}
+
+.container {
+    width: min(94%, 1140px);
+    margin-inline: auto;
+}
+
+.navbar {
+    padding: .65rem 0;
+}
+
+.navbar a,
+.navbar-text {
+    color: white;
+}
+
+.navbar a {
+    margin-right: .7rem;
+}
+
+main.container {
+    padding-block: 1.5rem;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: .7rem;
+    text-align: left;
+}
+
+.card {
+    background: white;
+    padding: 1rem;
+}
+
+@media (min-width: 992px) {
+
+    .navbar .container,
+    .navbar-collapse,
+    .navbar-nav {
+        display: flex;
+        gap: .5rem;
+        align-items: center;
+    }
+
+    .navbar-toggler {
+        display: none;
+    }
+}
+
+.fila-cabecalho {
+    margin-bottom: 1.5rem;
+}
+
+.fila-filtros {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.fila-filtros select {
+    width: auto;
+    max-width: 100%;
+}
+
+.fila-lista {
+    overflow-x: auto;
+    background: white;
+    border: 1px solid #ccc;
+}
+
+.fila-lista caption {
+    caption-side: top;
+    padding: .75rem;
+    color: #333;
+}
+
+.fila-lista thead,
+.fila-lista thead th {
+    color: #111;
+    background: #eee;
+}
+
+.fila-lista tbody tr {
+    border-top: 1px solid #ddd;
+}
+
+.fila-lista td {
+    vertical-align: top;
+}
+
+.fila-lista a {
+    color: #222;
+    font-weight: 600;
+}
+
+.fila-objeto {
+    display: block;
+    max-width: 42ch;
+    overflow-wrap: anywhere;
+}
+
+.fila-vencida {
+    font-weight: bold;
+}
+
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.table th,
+.table td {
+    vertical-align: top;
+    border-bottom: 1px solid #ddd;
+}
+
+.table a:focus-visible,
+.fila-filtros :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
