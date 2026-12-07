@@ -41,4 +41,4 @@ Baixe em https://sqlitebrowser.org/dl/ , abra `os_ofb.db`, aba *Browse Data*, ta
 - Senhas com hash Werkzeug, sessões HttpOnly/SameSite, CSRF em formulários, autorização RBAC no servidor, limite simples de tentativas de login, validação de entrada, ORM contra injeção SQL e cabeçalhos CSP/X-Frame-Options.
 - Em produção: defina `SECRET_KEY`, TLS, `COOKIE_SECURE=1`, banco gerenciado, logs centralizados, cofre de segredos, backup e monitoramento.
 
-Assinatura acadêmica: CEUB · Professor Uender Amaral
+
