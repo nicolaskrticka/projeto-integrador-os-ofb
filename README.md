@@ -68,12 +68,12 @@ A suíte utiliza SQLite em memória. O workflow de Actions executa os mesmos com
 
 | Para encontrar | Abra |
 |---|---|
-| Relatório de defesa, fichas e percurso U1–U7 | docs/Caderno_do_projeto.pdf ou docs/fichas.md |
+| Relatório de defesa, fichas, burndown e percurso U1–U7 | docs/Caderno_do_projeto.pdf ou docs/fichas.md |
 | Histórias, critérios e prioridades | docs/requisitos.md |
 | BPMN importável com coordenadas de exibição | docs/modelos/entrega.bpmn |
 | Arquitetura, dados, estados e sequência | docs/modelos/arquitetura.svg, dados.svg e uml.md |
 | Protótipo interativo independente | docs/modelos/prototipo.html no navegador |
-| Gestão, caminho crítico, Kanban e burndown | docs/Plano_A01_A12.xlsx |
+| Kit oficial de gestão, caminho crítico, EVM e Kanban | docs/Plano_A01_A12.xlsx |
 | Decisões e defeitos | docs/decisoes.md |
 | Apresentação projetável | docs/Defesa.pdf |
 

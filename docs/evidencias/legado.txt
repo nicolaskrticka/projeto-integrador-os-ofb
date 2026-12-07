@@ -1,0 +1,1 @@
+Banco criado pelo commit 83f86c2 e aberto pela versão evoluída. Ordem LEGADO-NULO mantida e exibida na faixa sem_prazo.

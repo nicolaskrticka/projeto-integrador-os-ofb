@@ -1,7 +1,7 @@
 # Caderno de dinâmicas · Opção A
 CEUB · Ciência da Computação · Engenharia de Software · Turma B · 2026/2
 
-Adaptação ao PDF de avaliação. Os títulos e a distribuição U1–U7 e A01–A12 são equivalentes propostos. O enunciado enviado não contém os formulários originais. As iterações organizam os resultados desta execução. Datas de apresentações anteriores, entrevistas, assinaturas e homologações externas não foram informadas.
+Adaptação ao PDF de avaliação. O plano de gestão utiliza o Kit de Artefatos v2.0 fornecido pela disciplina. A estrutura das Fichas 1–10 e os títulos U1–U7 foram reconstituídos a partir da rubrica; o modelo do Caderno de Dinâmicas não acompanhou o kit. As iterações organizam os resultados desta execução. Datas de apresentações anteriores, entrevistas, assinaturas e homologações externas não foram informadas.
 
 ## Ficha 1 · Linha do tempo da jornada
 
@@ -43,7 +43,7 @@ O navegador solicita GET /entregas. Flask exige sessão e valida a faixa. A cons
 | 5–7 | Modelo de dados e ADR-01 | Por que o cálculo dispensa migração? |
 | 7–11 | Executar demo.py, entrar como contratada, filtrar Vencidas, registrar entrega e retornar | Como a evidência acompanha a mudança de estado? |
 | 11–13 | Suíte, relatório de cobertura e BUG-01 | Qual erro os testes impedem de voltar? |
-| 13–15 | Plano A04, A07, A10 e A11 | Onde estão o caminho crítico e o bloqueio de publicação? |
+| 13–15 | Plano A04, A07, A09 e Kanban | Onde estão o caminho crítico e o bloqueio de publicação? |
 | 15–17 | Tag, retomada e próximos passos | O que foi aceito localmente e quem pode homologar? |
 
 ## Ficha 6 · Arguição individual
@@ -68,7 +68,15 @@ Clonar o bundle conforme o README, criar o ambiente virtual e rodar a suíte. In
 
 ## Ficha 9 · Gestão e indicadores
 
-O plano distribui abertura, escopo, EAP, cronograma, RACI, recursos, riscos, comunicação, qualidade, Kanban, indicador e encerramento em 12 abas. A04 estima oito dias úteis de referência, com dois dias de folga para a documentação. A11 acompanha quatro histórias por marco de aceitação técnica e chega a zero após a suíte verde. Publicação e defesa continuam como cartões externos ao burndown funcional.
+O kit oficial reúne TAP, partes interessadas, EAP, cronograma, estimativas PERT, RACI, riscos, comunicação, valor agregado, mudanças, aceite e lições aprendidas. A04 estima oito dias úteis de referência, com dois dias de folga para a documentação. A09 usa horas orçadas por marco. O índice de custo aguarda apontamento real. A abordagem segue Sommerville, Engenharia de software, 10ª edição, capítulos 22, 23 e 25.
+
+| Marco do burndown funcional | Histórias aceitas no marco | Restam |
+|---|---|---|
+| efa32be · escopo aprovado tecnicamente | 0 | 4 |
+| 5f57a4a · implementação aguardando verificação | 0 | 4 |
+| ea6d49d · suíte verde | 4 | 0 |
+
+Publicação e defesa continuam como cartões externos ao burndown funcional. A aba Kanban mostra a situação no fechamento.
 
 ## Ficha 10 · Encerramento e lições aprendidas
 
@@ -78,6 +86,7 @@ Uma data existente revelou valor sem nova tabela. A presença de um campo obriga
 
 ## Referências para a defesa
 
+- Ian Sommerville. *Engenharia de software*. 10. ed. Pearson, 2018. Parte 4, capítulos 22–25, conforme o mapa de leitura do kit oficial.
 - Object Management Group. *Business Process Model and Notation*, versão 2.0.2. https://www.omg.org/spec/BPMN/2.0.2/
 - Martin Fowler. *Presentation Domain Data Layering*, 2015. https://martinfowler.com/bliki/PresentationDomainDataLayering.html
 - CEUB. *Projeto Integrador – Ciclo 2. Método de Avaliação*, Engenharia de Software, turma B, 2026/2, pp. 1–4. Enunciado e base OS/OFB fornecidos para este trabalho.
