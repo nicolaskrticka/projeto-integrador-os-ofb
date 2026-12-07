@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Fila de entregas</h1>
+<p>Ordens emitidas que aguardam a primeira entrega. Referência em Brasília, {{ hoje.strftime('%d/%m/%Y') }}.</p>
+<form class="mb-3" method="get">
+  <label for="faixa">Prazo de entrega</label>
+  <select id="faixa" name="faixa" class="form-select w-auto d-inline">
+    <option value="todas">Todas as faixas</option>
+    {% for codigo, nome in faixas.items() %}
+    <option value="{{ codigo }}" {% if faixa == codigo %}selected{% endif %}>{{ nome }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-primary">Filtrar</button>
+</form>
+<div class="card p-3 table-responsive">
+<table class="table">
+  <caption>{{ linhas|length }} ordem(ns) na seleção</caption>
+  <thead><tr><th>Ordem</th><th>Contrato</th><th>Prazo</th><th>Situação da entrega</th></tr></thead>
+  <tbody>
+  {% for ordem, grupo in linhas %}
+    <tr><td><a href="{{ url_for('order_detail', id=ordem.id) }}">{{ ordem.kind }} {{ ordem.number }}</a></td>
+      <td>{{ ordem.contract.number }}</td>
+      <td>{{ ordem.due_date.strftime('%d/%m/%Y') if ordem.due_date else 'Sem prazo' }}</td>
+      <td><span class="status">{{ faixas[grupo] }}</span></td></tr>
+  {% else %}
+    <tr><td colspan="4">Nenhuma entrega nesta seleção.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
