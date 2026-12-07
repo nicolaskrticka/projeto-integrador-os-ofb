@@ -12,92 +12,92 @@
 <!-- User -->
 <g id="node1" class="node">
 <title>User</title>
-<path fill="#eff6fa" stroke="#335667" d="M20,-131C20,-131 121,-131 121,-131 127,-131 133,-137 133,-143 133,-143 133,-188 133,-188 133,-194 127,-200 121,-200 121,-200 20,-200 20,-200 14,-200 8,-194 8,-188 8,-188 8,-143 8,-143 8,-137 14,-131 20,-131"/>
+<polygon fill="none" stroke="#222222" points="8,-131 8,-200 133,-200 133,-131 8,-131"/>
 <text text-anchor="middle" x="70.5" y="-184.8" font-family="DejaVu Sans" font-size="14.00">User</text>
-<polyline fill="none" stroke="#335667" points="8,-177 133,-177 "/>
+<polyline fill="none" stroke="#222222" points="8,-177 133,-177 "/>
 <text text-anchor="middle" x="70.5" y="-161.8" font-family="DejaVu Sans" font-size="14.00">id (PK)</text>
-<polyline fill="none" stroke="#335667" points="8,-154 133,-154 "/>
+<polyline fill="none" stroke="#222222" points="8,-154 133,-154 "/>
 <text text-anchor="middle" x="70.5" y="-138.8" font-family="DejaVu Sans" font-size="14.00">username · role</text>
 </g>
 <!-- ServiceOrder -->
 <g id="node3" class="node">
 <title>ServiceOrder</title>
-<path fill="#eff6fa" stroke="#335667" d="M281,-0.5C281,-0.5 505,-0.5 505,-0.5 511,-0.5 517,-6.5 517,-12.5 517,-12.5 517,-80.5 517,-80.5 517,-86.5 511,-92.5 505,-92.5 505,-92.5 281,-92.5 281,-92.5 275,-92.5 269,-86.5 269,-80.5 269,-80.5 269,-12.5 269,-12.5 269,-6.5 275,-0.5 281,-0.5"/>
+<polygon fill="none" stroke="#222222" points="269,-0.5 269,-92.5 517,-92.5 517,-0.5 269,-0.5"/>
 <text text-anchor="middle" x="393" y="-77.3" font-family="DejaVu Sans" font-size="14.00">ServiceOrder</text>
-<polyline fill="none" stroke="#335667" points="269,-69.5 517,-69.5 "/>
+<polyline fill="none" stroke="#222222" points="269,-69.5 517,-69.5 "/>
 <text text-anchor="middle" x="393" y="-54.3" font-family="DejaVu Sans" font-size="14.00">id (PK)</text>
-<polyline fill="none" stroke="#335667" points="269,-46.5 517,-46.5 "/>
+<polyline fill="none" stroke="#222222" points="269,-46.5 517,-46.5 "/>
 <text text-anchor="middle" x="393" y="-31.3" font-family="DejaVu Sans" font-size="14.00">contract_id (FK) · created_by (FK)</text>
-<polyline fill="none" stroke="#335667" points="269,-23.5 517,-23.5 "/>
+<polyline fill="none" stroke="#222222" points="269,-23.5 517,-23.5 "/>
 <text text-anchor="middle" x="393" y="-8.3" font-family="DejaVu Sans" font-size="14.00">number · kind · due_date · status</text>
 </g>
 <!-- User&#45;&gt;ServiceOrder -->
 <g id="edge2" class="edge">
 <title>User&#45;&gt;ServiceOrder</title>
-<path fill="none" stroke="#325365" d="M133.08,-139.55C144.01,-135.1 155.31,-130.59 166,-126.5 196.03,-115 228.52,-103.15 259.24,-92.22"/>
-<polygon fill="#325365" stroke="#325365" points="260.46,-95.5 268.72,-88.85 258.12,-88.9 260.46,-95.5"/>
+<path fill="none" stroke="#222222" d="M133.08,-139.55C144.01,-135.1 155.31,-130.59 166,-126.5 196.03,-115 228.52,-103.15 259.24,-92.22"/>
+<polygon fill="#222222" stroke="#222222" points="260.46,-95.5 268.72,-88.85 258.12,-88.9 260.46,-95.5"/>
 <text text-anchor="middle" x="205" y="-129.5" font-family="DejaVu Sans" font-size="10.00">emite 1 a 0..*</text>
 </g>
 <!-- WorkflowEvent -->
 <g id="node4" class="node">
 <title>WorkflowEvent</title>
-<path fill="#eff6fa" stroke="#335667" d="M615,-59.5C615,-59.5 821,-59.5 821,-59.5 827,-59.5 833,-65.5 833,-71.5 833,-71.5 833,-139.5 833,-139.5 833,-145.5 827,-151.5 821,-151.5 821,-151.5 615,-151.5 615,-151.5 609,-151.5 603,-145.5 603,-139.5 603,-139.5 603,-71.5 603,-71.5 603,-65.5 609,-59.5 615,-59.5"/>
+<polygon fill="none" stroke="#222222" points="603,-59.5 603,-151.5 833,-151.5 833,-59.5 603,-59.5"/>
 <text text-anchor="middle" x="718" y="-136.3" font-family="DejaVu Sans" font-size="14.00">WorkflowEvent</text>
-<polyline fill="none" stroke="#335667" points="603,-128.5 833,-128.5 "/>
+<polyline fill="none" stroke="#222222" points="603,-128.5 833,-128.5 "/>
 <text text-anchor="middle" x="718" y="-113.3" font-family="DejaVu Sans" font-size="14.00">id (PK)</text>
-<polyline fill="none" stroke="#335667" points="603,-105.5 833,-105.5 "/>
+<polyline fill="none" stroke="#222222" points="603,-105.5 833,-105.5 "/>
 <text text-anchor="middle" x="718" y="-90.3" font-family="DejaVu Sans" font-size="14.00">order_id (FK) · actor_id (FK)</text>
-<polyline fill="none" stroke="#335667" points="603,-82.5 833,-82.5 "/>
+<polyline fill="none" stroke="#222222" points="603,-82.5 833,-82.5 "/>
 <text text-anchor="middle" x="718" y="-67.3" font-family="DejaVu Sans" font-size="14.00">action · from_status · to_status</text>
 </g>
 <!-- User&#45;&gt;WorkflowEvent -->
 <g id="edge4" class="edge">
 <title>User&#45;&gt;WorkflowEvent</title>
-<path fill="none" stroke="#325365" d="M133.1,-159.77C238.4,-149.99 454.94,-129.86 592.69,-117.06"/>
-<polygon fill="#325365" stroke="#325365" points="593.24,-120.52 602.88,-116.11 592.6,-113.55 593.24,-120.52"/>
+<path fill="none" stroke="#222222" d="M133.1,-159.77C238.4,-149.99 454.94,-129.86 592.69,-117.06"/>
+<polygon fill="#222222" stroke="#222222" points="593.24,-120.52 602.88,-116.11 592.6,-113.55 593.24,-120.52"/>
 <text text-anchor="middle" x="393" y="-148.5" font-family="DejaVu Sans" font-size="10.00">registra 1 a 0..*</text>
 </g>
 <!-- AuditLog -->
 <g id="node5" class="node">
 <title>AuditLog</title>
-<path fill="#eff6fa" stroke="#335667" d="M312.5,-213.5C312.5,-213.5 473.5,-213.5 473.5,-213.5 479.5,-213.5 485.5,-219.5 485.5,-225.5 485.5,-225.5 485.5,-293.5 485.5,-293.5 485.5,-299.5 479.5,-305.5 473.5,-305.5 473.5,-305.5 312.5,-305.5 312.5,-305.5 306.5,-305.5 300.5,-299.5 300.5,-293.5 300.5,-293.5 300.5,-225.5 300.5,-225.5 300.5,-219.5 306.5,-213.5 312.5,-213.5"/>
+<polygon fill="none" stroke="#222222" points="300.5,-213.5 300.5,-305.5 485.5,-305.5 485.5,-213.5 300.5,-213.5"/>
 <text text-anchor="middle" x="393" y="-290.3" font-family="DejaVu Sans" font-size="14.00">AuditLog</text>
-<polyline fill="none" stroke="#335667" points="300.5,-282.5 485.5,-282.5 "/>
+<polyline fill="none" stroke="#222222" points="300.5,-282.5 485.5,-282.5 "/>
 <text text-anchor="middle" x="393" y="-267.3" font-family="DejaVu Sans" font-size="14.00">id (PK)</text>
-<polyline fill="none" stroke="#335667" points="300.5,-259.5 485.5,-259.5 "/>
+<polyline fill="none" stroke="#222222" points="300.5,-259.5 485.5,-259.5 "/>
 <text text-anchor="middle" x="393" y="-244.3" font-family="DejaVu Sans" font-size="14.00">actor_id (FK opcional)</text>
-<polyline fill="none" stroke="#335667" points="300.5,-236.5 485.5,-236.5 "/>
+<polyline fill="none" stroke="#222222" points="300.5,-236.5 485.5,-236.5 "/>
 <text text-anchor="middle" x="393" y="-221.3" font-family="DejaVu Sans" font-size="14.00">entity · entity_id · action</text>
 </g>
 <!-- User&#45;&gt;AuditLog -->
 <g id="edge5" class="edge">
 <title>User&#45;&gt;AuditLog</title>
-<path fill="none" stroke="#325365" d="M133.25,-183.83C144.16,-187.06 155.41,-190.39 166,-193.5 206.76,-205.49 251.68,-218.62 290.66,-230"/>
-<polygon fill="#325365" stroke="#325365" points="289.85,-233.41 300.43,-232.85 291.81,-226.69 289.85,-233.41"/>
+<path fill="none" stroke="#222222" d="M133.25,-183.83C144.16,-187.06 155.41,-190.39 166,-193.5 206.76,-205.49 251.68,-218.62 290.66,-230"/>
+<polygon fill="#222222" stroke="#222222" points="289.85,-233.41 300.43,-232.85 291.81,-226.69 289.85,-233.41"/>
 <text text-anchor="middle" x="205" y="-217.5" font-family="DejaVu Sans" font-size="10.00">ator 0..1 por log</text>
 </g>
 <!-- Contract -->
 <g id="node2" class="node">
 <title>Contract</title>
-<path fill="#eff6fa" stroke="#335667" d="M12,-12C12,-12 129,-12 129,-12 135,-12 141,-18 141,-24 141,-24 141,-69 141,-69 141,-75 135,-81 129,-81 129,-81 12,-81 12,-81 6,-81 0,-75 0,-69 0,-69 0,-24 0,-24 0,-18 6,-12 12,-12"/>
+<polygon fill="none" stroke="#222222" points="0,-12 0,-81 141,-81 141,-12 0,-12"/>
 <text text-anchor="middle" x="70.5" y="-65.8" font-family="DejaVu Sans" font-size="14.00">Contract</text>
-<polyline fill="none" stroke="#335667" points="0,-58 141,-58 "/>
+<polyline fill="none" stroke="#222222" points="0,-58 141,-58 "/>
 <text text-anchor="middle" x="70.5" y="-42.8" font-family="DejaVu Sans" font-size="14.00">id (PK)</text>
-<polyline fill="none" stroke="#335667" points="0,-35 141,-35 "/>
+<polyline fill="none" stroke="#222222" points="0,-35 141,-35 "/>
 <text text-anchor="middle" x="70.5" y="-19.8" font-family="DejaVu Sans" font-size="14.00">number · supplier</text>
 </g>
 <!-- Contract&#45;&gt;ServiceOrder -->
 <g id="edge1" class="edge">
 <title>Contract&#45;&gt;ServiceOrder</title>
-<path fill="none" stroke="#325365" d="M141.04,-46.5C175.5,-46.5 218.29,-46.5 258.73,-46.5"/>
-<polygon fill="#325365" stroke="#325365" points="258.95,-50 268.95,-46.5 258.95,-43 258.95,-50"/>
+<path fill="none" stroke="#222222" d="M141.04,-46.5C175.5,-46.5 218.29,-46.5 258.73,-46.5"/>
+<polygon fill="#222222" stroke="#222222" points="258.95,-50 268.95,-46.5 258.95,-43 258.95,-50"/>
 <text text-anchor="middle" x="205" y="-49.5" font-family="DejaVu Sans" font-size="10.00">1 a 0..*</text>
 </g>
 <!-- ServiceOrder&#45;&gt;WorkflowEvent -->
 <g id="edge3" class="edge">
 <title>ServiceOrder&#45;&gt;WorkflowEvent</title>
-<path fill="none" stroke="#325365" d="M517.03,-68.97C541.9,-73.52 568.06,-78.29 592.96,-82.84"/>
-<polygon fill="#325365" stroke="#325365" points="592.34,-86.29 602.81,-84.64 593.6,-79.4 592.34,-86.29"/>
+<path fill="none" stroke="#222222" d="M517.03,-68.97C541.9,-73.52 568.06,-78.29 592.96,-82.84"/>
+<polygon fill="#222222" stroke="#222222" points="592.34,-86.29 602.81,-84.64 593.6,-79.4 592.34,-86.29"/>
 <text text-anchor="middle" x="560" y="-83.5" font-family="DejaVu Sans" font-size="10.00">1 a 0..*</text>
 </g>
 </g>

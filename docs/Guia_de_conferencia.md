@@ -5,7 +5,7 @@ Para apresentar, abra **Defesa.pdf**. Para estudar, leia **Caderno_do_projeto.pd
 ## Árvore comentada do pacote
 
 ```text
-OS_OFB_docs_simples.zip
+OS_OFB_preto_e_branco.zip
 ├── historico.bundle                  Histórico Git recuperável, branches e tags
 └── OS_OFB/
     ├── README.md                     Instalação, demonstração, testes, retomada e publicação

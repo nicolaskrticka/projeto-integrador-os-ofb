@@ -12,59 +12,59 @@
 <!-- browser -->
 <g id="node1" class="node">
 <title>browser</title>
-<path fill="#eff6fa" stroke="#335667" d="M452,-319C452,-319 267,-319 267,-319 261,-319 255,-313 255,-307 255,-307 255,-295 255,-295 255,-289 261,-283 267,-283 267,-283 452,-283 452,-283 458,-283 464,-289 464,-295 464,-295 464,-307 464,-307 464,-313 458,-319 452,-319"/>
+<polygon fill="none" stroke="#222222" points="464,-319 255,-319 255,-283 464,-283 464,-319"/>
 <text text-anchor="middle" x="359.5" y="-297.3" font-family="DejaVu Sans" font-size="14.00">Navegador · formulário GET</text>
 </g>
 <!-- route -->
 <g id="node2" class="node">
 <title>route</title>
-<path fill="#eff6fa" stroke="#335667" d="M464,-232C464,-232 255,-232 255,-232 249,-232 243,-226 243,-220 243,-220 243,-206 243,-206 243,-200 249,-194 255,-194 255,-194 464,-194 464,-194 470,-194 476,-200 476,-206 476,-206 476,-220 476,-220 476,-226 470,-232 464,-232"/>
+<polygon fill="none" stroke="#222222" points="476,-232 243,-232 243,-194 476,-194 476,-232"/>
 <text text-anchor="middle" x="359.5" y="-216.8" font-family="DejaVu Sans" font-size="14.00">Flask · GET /entregas</text>
 <text text-anchor="middle" x="359.5" y="-201.8" font-family="DejaVu Sans" font-size="14.00">Sessão, faixa e data de Brasília</text>
 </g>
 <!-- browser&#45;&gt;route -->
 <g id="edge1" class="edge">
 <title>browser&#45;&gt;route</title>
-<path fill="none" stroke="#325365" d="M359.5,-282.6C359.5,-271.06 359.5,-255.65 359.5,-242.36"/>
-<polygon fill="#325365" stroke="#325365" points="363,-242.27 359.5,-232.27 356,-242.27 363,-242.27"/>
+<path fill="none" stroke="#222222" d="M359.5,-282.6C359.5,-271.06 359.5,-255.65 359.5,-242.36"/>
+<polygon fill="#222222" stroke="#222222" points="363,-242.27 359.5,-232.27 356,-242.27 363,-242.27"/>
 </g>
 <!-- rule -->
 <g id="node3" class="node">
 <title>rule</title>
-<path fill="#eff6fa" stroke="#335667" d="M263,-133C263,-133 12,-133 12,-133 6,-133 0,-127 0,-121 0,-121 0,-109 0,-109 0,-103 6,-97 12,-97 12,-97 263,-97 263,-97 269,-97 275,-103 275,-109 275,-109 275,-121 275,-121 275,-127 269,-133 263,-133"/>
+<polygon fill="none" stroke="#222222" points="275,-133 0,-133 0,-97 275,-97 275,-133"/>
 <text text-anchor="middle" x="137.5" y="-111.3" font-family="DejaVu Sans" font-size="14.00">entregas.py · classificação e consulta</text>
 </g>
 <!-- route&#45;&gt;rule -->
 <g id="edge2" class="edge">
 <title>route&#45;&gt;rule</title>
-<path fill="none" stroke="#325365" d="M317.74,-193.94C280.46,-177.82 225.82,-154.19 186.48,-137.18"/>
-<polygon fill="#325365" stroke="#325365" points="187.4,-133.77 176.83,-133.01 184.62,-140.19 187.4,-133.77"/>
+<path fill="none" stroke="#222222" d="M317.74,-193.94C280.46,-177.82 225.82,-154.19 186.48,-137.18"/>
+<polygon fill="#222222" stroke="#222222" points="187.4,-133.77 176.83,-133.01 184.62,-140.19 187.4,-133.77"/>
 </g>
 <!-- ui -->
 <g id="node5" class="node">
 <title>ui</title>
-<path fill="#eff6fa" stroke="#335667" d="M544,-133C544,-133 323,-133 323,-133 317,-133 311,-127 311,-121 311,-121 311,-109 311,-109 311,-103 317,-97 323,-97 323,-97 544,-97 544,-97 550,-97 556,-103 556,-109 556,-109 556,-121 556,-121 556,-127 550,-133 544,-133"/>
+<polygon fill="none" stroke="#222222" points="556,-133 311,-133 311,-97 556,-97 556,-133"/>
 <text text-anchor="middle" x="433.5" y="-111.3" font-family="DejaVu Sans" font-size="14.00">Jinja · tabela e ligação ao detalhe</text>
 </g>
 <!-- route&#45;&gt;ui -->
 <g id="edge4" class="edge">
 <title>route&#45;&gt;ui</title>
-<path fill="none" stroke="#325365" d="M373.42,-193.94C384.9,-179.05 401.31,-157.75 414.09,-141.18"/>
-<polygon fill="#325365" stroke="#325365" points="417.06,-143.07 420.39,-133.01 411.51,-138.79 417.06,-143.07"/>
+<path fill="none" stroke="#222222" d="M373.42,-193.94C384.9,-179.05 401.31,-157.75 414.09,-141.18"/>
+<polygon fill="#222222" stroke="#222222" points="417.06,-143.07 420.39,-133.01 411.51,-138.79 417.06,-143.07"/>
 <text text-anchor="middle" x="436.5" y="-161" font-family="DejaVu Sans" font-size="10.00"> linhas + faixa</text>
 </g>
 <!-- db -->
 <g id="node4" class="node">
 <title>db</title>
-<path fill="#eff6fa" stroke="#335667" d="M240,-32.73C240,-34.53 194.06,-36 137.5,-36 80.94,-36 35,-34.53 35,-32.73 35,-32.73 35,-3.27 35,-3.27 35,-1.47 80.94,0 137.5,0 194.06,0 240,-1.47 240,-3.27 240,-3.27 240,-32.73 240,-32.73"/>
-<path fill="none" stroke="#335667" d="M240,-32.73C240,-30.92 194.06,-29.45 137.5,-29.45 80.94,-29.45 35,-30.92 35,-32.73"/>
+<path fill="none" stroke="#222222" d="M240,-32.73C240,-34.53 194.06,-36 137.5,-36 80.94,-36 35,-34.53 35,-32.73 35,-32.73 35,-3.27 35,-3.27 35,-1.47 80.94,0 137.5,0 194.06,0 240,-1.47 240,-3.27 240,-3.27 240,-32.73 240,-32.73"/>
+<path fill="none" stroke="#222222" d="M240,-32.73C240,-30.92 194.06,-29.45 137.5,-29.45 80.94,-29.45 35,-30.92 35,-32.73"/>
 <text text-anchor="middle" x="137.5" y="-14.3" font-family="DejaVu Sans" font-size="14.00">SQLite · ordens e contratos</text>
 </g>
 <!-- rule&#45;&gt;db -->
 <g id="edge3" class="edge">
 <title>rule&#45;&gt;db</title>
-<path fill="none" stroke="#325365" d="M137.5,-96.58C137.5,-82.65 137.5,-62.86 137.5,-46.76"/>
-<polygon fill="#325365" stroke="#325365" points="141,-46.31 137.5,-36.31 134,-46.31 141,-46.31"/>
+<path fill="none" stroke="#222222" d="M137.5,-96.58C137.5,-82.65 137.5,-62.86 137.5,-46.76"/>
+<polygon fill="#222222" stroke="#222222" points="141,-46.31 137.5,-36.31 134,-46.31 141,-46.31"/>
 <text text-anchor="middle" x="157.5" y="-64" font-family="DejaVu Sans" font-size="10.00"> SELECT</text>
 </g>
 </g>
