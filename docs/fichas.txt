@@ -1,7 +1,7 @@
 OS/OFB — CADERNO DE DINÂMICAS
 Nicolas Krticka Bastos Bayao | Trabalho individual
-Ciência da Computação · Engenharia de Software · Turma B do enunciado · CEUB · 2026/2
-Preenchimento baseado nas dez fichas do Caderno de Dinâmicas da Aula 8, v2.0. Data da revisão: 07/12/2026.
+Ciência da Computação - Engenharia de Software 
+Preenchimento baseado nas dez fichas do Caderno de Dinâmicas da Aula 8
 
 FICHA 1 — A jornada do Ciclo 1
 
